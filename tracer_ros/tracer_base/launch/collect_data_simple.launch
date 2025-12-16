@@ -1,0 +1,20 @@
+<launch>
+    <!-- 
+        松灵Tracer2底盘运动学数据收集启动文件（简化版）
+        - 每次收集开始时自动重置里程计
+        - 只记录运动学相关信息
+        
+        使用方法:
+        roslaunch tracer_base collect_data_simple.launch [output_dir:=/path/to/save/data]
+    -->
+    <arg name="output_dir" default="~/tracer_data" />
+    <arg name="odom_frame" default="odom" />
+    <arg name="base_frame" default="base_link" />
+
+    <node name="tracer_data_collector_simple" pkg="tracer_base" type="collect_tracer_data_simple.py" output="screen">
+        <param name="output_dir" type="string" value="$(arg output_dir)" />
+        <param name="odom_frame" type="string" value="$(arg odom_frame)" />
+        <param name="base_frame" type="string" value="$(arg base_frame)" />
+    </node>
+</launch>
+

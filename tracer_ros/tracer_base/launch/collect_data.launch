@@ -1,0 +1,17 @@
+<launch>
+    <!-- 
+        松灵Tracer2底盘数据收集启动文件
+        
+        使用方法:
+        roslaunch tracer_base collect_data.launch [output_dir:=/path/to/save/data]
+        
+        参数:
+        - output_dir: 数据保存目录，默认为 ~/tracer_data
+    -->
+    <arg name="output_dir" default="~/tracer_data" />
+
+    <node name="tracer_data_collector" pkg="tracer_base" type="collect_tracer_data.py" output="screen">
+        <param name="output_dir" type="string" value="$(arg output_dir)" />
+    </node>
+</launch>
+

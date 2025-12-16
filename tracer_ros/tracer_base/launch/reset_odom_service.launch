@@ -1,0 +1,19 @@
+<launch>
+    <!-- 
+        启动里程计重置服务节点
+        
+        使用方法:
+        roslaunch tracer_base reset_odom_service.launch
+        
+        然后可以通过以下方式重置里程计:
+        rosservice call /reset_odom
+    -->
+    <arg name="odom_frame" default="odom" />
+    <arg name="base_frame" default="base_link" />
+
+    <node name="reset_odom_service" pkg="tracer_base" type="reset_odom_service.py" output="screen">
+        <param name="odom_frame" type="string" value="$(arg odom_frame)" />
+        <param name="base_frame" type="string" value="$(arg base_frame)" />
+    </node>
+</launch>
+
